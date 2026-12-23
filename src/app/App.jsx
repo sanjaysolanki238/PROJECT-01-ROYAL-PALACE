@@ -6,7 +6,7 @@ import Template01RoyalPalace from '../templates/Template01RoyalPalace';
 
 export default function App() {
   useEffect(() => {
-    document.title = ` — ${WEDDING_DATA.couple.shortNames} | ${WEDDING_DATA.studio}`;
+    document.title = 'Pragya & Abhishek | Wedding Invitation';
   }, []);
 
   return (
