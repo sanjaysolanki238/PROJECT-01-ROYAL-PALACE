@@ -1,0 +1,265 @@
+
+/* SPD PHOTOGRAPHY - ROYAL WEDDING THEME */
+
+.royal-ivory-theme {
+  --royal-cream: #F4EBDF;
+  --royal-ivory: #FFF9F0;
+  --royal-maroon: #53152C;
+  --royal-wine: #72243D;
+  --royal-gold: #C9A45C;
+  --royal-gold-light: #E7CD91;
+
+  background: var(--royal-cream) !important;
+  color: var(--royal-maroon) !important;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Golden floating particles */
+.royal-ivory-theme::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  opacity: .18;
+
+  background-image:
+    radial-gradient(circle, #D4AF70 1px, transparent 2px),
+    radial-gradient(circle, #E7CD91 1px, transparent 2px);
+
+  background-size: 170px 190px, 230px 250px;
+  animation: royalGoldenDust 22s linear infinite;
+}
+
+@keyframes royalGoldenDust {
+  from {
+    background-position: 0 0, 50px 100px;
+  }
+  to {
+    background-position: 80px -300px, -100px -250px;
+  }
+}
+
+/* Opening screen */
+.royal-ivory-theme > div.fixed.inset-0.z-50 {
+  background: radial-gradient(
+    ellipse at center,
+    #783047,
+    #53152C 65%,
+    #310B1C
+  ) !important;
+  color: #FFF9F0 !important;
+}
+
+.royal-ivory-theme > div.fixed.inset-0.z-50 h1,
+.royal-ivory-theme > div.fixed.inset-0.z-50 h2 {
+  color: #E7CD91 !important;
+}
+
+/* Opening button */
+.royal-ivory-theme > div.fixed.inset-0.z-50 button {
+  background: linear-gradient(
+    120deg,
+    #E7CD91,
+    #C9A45C,
+    #F1D99D
+  ) !important;
+  color: #53152C !important;
+  border: 1px solid #F5E5B8;
+  box-shadow: 0 8px 35px rgba(201,164,92,.35);
+}
+
+/* Navigation */
+.royal-ivory-theme nav {
+  background: rgba(83,21,44,.96) !important;
+  border-color: rgba(231,205,145,.55) !important;
+  color: #FFF9F0 !important;
+}
+
+.royal-ivory-theme nav a,
+.royal-ivory-theme nav span {
+  color: #F5E5B8 !important;
+}
+
+/* Main hero */
+.royal-ivory-theme .palace-hero-stage {
+  background: #53152C;
+}
+
+.royal-ivory-theme .palace-hero-stage h1 {
+  color: #FFF9F0 !important;
+}
+
+/* Family section */
+.royal-ivory-theme #family-01 {
+  background: #F4EBDF;
+}
+
+.royal-ivory-theme #family-01 > div {
+  background: linear-gradient(
+    135deg,
+    #FFF9F0,
+    #F0E1CD
+  ) !important;
+  border: 2px solid #C9A45C !important;
+  box-shadow: 0 15px 45px rgba(83,21,44,.12);
+}
+
+.royal-ivory-theme #family-01 h2,
+.royal-ivory-theme #family-01 p {
+  color: #53152C !important;
+}
+
+/* Venue section */
+.royal-ivory-theme #venue-01 {
+  background: #F4EBDF;
+}
+
+.royal-ivory-theme #venue-01 > div {
+  background: #FFF9F0 !important;
+  border: 1px solid #C9A45C !important;
+  box-shadow: 0 15px 45px rgba(83,21,44,.12);
+}
+
+.royal-ivory-theme #venue-01 h2,
+.royal-ivory-theme #venue-01 p {
+  color: #53152C !important;
+}
+
+/* RSVP section */
+.royal-ivory-theme #rsvp-01 {
+  background: #F4EBDF;
+}
+
+.royal-ivory-theme #rsvp-01 > div {
+  background: linear-gradient(
+    145deg,
+    #FFF9F0,
+    #F0E1CD
+  ) !important;
+  border: 1px solid #C9A45C !important;
+}
+
+.royal-ivory-theme #rsvp-01 h2,
+.royal-ivory-theme #rsvp-01 h3,
+.royal-ivory-theme #rsvp-01 label {
+  color: #53152C !important;
+}
+
+.royal-ivory-theme #rsvp-01 input,
+.royal-ivory-theme #rsvp-01 select,
+.royal-ivory-theme #rsvp-01 textarea {
+  background: #FFFDF8 !important;
+  color: #53152C !important;
+  border: 1px solid #C9A45C !important;
+}
+
+/* Footer */
+.royal-ivory-theme footer {
+  background: #53152C !important;
+  border-color: #C9A45C !important;
+}
+
+.royal-ivory-theme footer p {
+  color: #F5E5B8 !important;
+}
+
+/* Hover animation */
+.royal-ivory-theme #family-01 > div,
+.royal-ivory-theme #venue-01 > div,
+.royal-ivory-theme #rsvp-01 > div {
+  transition: box-shadow .45s ease, border-color .45s ease;
+}
+
+.royal-ivory-theme #family-01 > div:hover,
+.royal-ivory-theme #venue-01 > div:hover,
+.royal-ivory-theme #rsvp-01 > div:hover {
+  border-color: #A77C36 !important;
+  box-shadow: 0 18px 55px rgba(83,21,44,.18);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .royal-ivory-theme::after {
+    opacity: .12;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .royal-ivory-theme::after {
+    animation: none;
+  }
+}
+
+/* ===== SPD ROYAL OPENING REDESIGN ===== */
+
+.royal-ivory-theme > div.fixed.inset-0.z-50 {
+  background: linear-gradient(
+    135deg,
+    #210916 0%,
+    #3B1023 48%,
+    #260A19 100%
+  ) !important;
+  color: #FFF5E5 !important;
+  padding: 24px 16px !important;
+  overflow-x: hidden !important;
+}
+
+/* Heading and couple names */
+.royal-ivory-theme > div.fixed.inset-0.z-50 h1,
+.royal-ivory-theme > div.fixed.inset-0.z-50 h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  color: #E8D4A5 !important;
+  text-align: center !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere;
+  line-height: 1.3 !important;
+  text-shadow: none !important;
+}
+
+/* Responsive text */
+.royal-ivory-theme > div.fixed.inset-0.z-50 h1 {
+  font-size: clamp(30px, 5vw, 58px) !important;
+}
+
+.royal-ivory-theme > div.fixed.inset-0.z-50 h2 {
+  font-size: clamp(25px, 4.5vw, 48px) !important;
+  letter-spacing: 1px !important;
+}
+
+/* Supporting text */
+.royal-ivory-theme > div.fixed.inset-0.z-50 p {
+  color: #E8D4A5 !important;
+  font-family: Georgia, serif !important;
+  letter-spacing: 2px;
+}
+
+/* Invitation button */
+.royal-ivory-theme > div.fixed.inset-0.z-50 button {
+  background: linear-gradient(
+    110deg,
+    #E8D4A5,
+    #C6A15B
+  ) !important;
+  color: #3B1023 !important;
+  border: 1px solid #F5E6C4 !important;
+  border-radius: 50px !important;
+  font-family: Georgia, serif !important;
+  letter-spacing: 2px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 5px 25px rgba(198,161,91,.2) !important;
+}
+
+/* Mobile layout */
+@media (max-width: 640px) {
+  .royal-ivory-theme > div.fixed.inset-0.z-50 h1 {
+    font-size: 36px !important;
+  }
+
+  .royal-ivory-theme > div.fixed.inset-0.z-50 h2 {
+    font-size: 27px !important;
+    padding: 0 12px !important;
+  }
+}

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel Decorative', 'Cinzel', serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-editorial: 'Playfair Display', Georgia, serif;
+    --font-instrument: 'Instrument Serif', Georgia, serif;
+    --font-bodoni: 'Bodoni Moda', Georgia, serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-brush: 'Alex Brush', cursive;
+    --font-vintage: 'IM Fell English', serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-syne: 'Syne', sans-serif;
+    --font-devanagari: 'Noto Serif Devanagari', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Native Modal Dialog backdrop & overscroll containment per modern-web-guidance */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Custom utility keyframes & scrollbar polish */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes kenburnsSlow {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.2%, -1.5%, 0);
+  }
+}
+
+@keyframes kenburnsAlt {
+  0% {
+    transform: scale(1.02) translate3d(1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1%, 1%, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburnsSlow 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-kenburns-alt {
+  animation: kenburnsAlt 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.kenburns-paused {
+  animation-play-state: paused !important;
+}
+
+.bubble-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble-cursor-particle {
+  position: absolute;
+  display: block;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 50%;
+  opacity: 0;
+  background-image: radial-gradient(
+    circle at 30% 25%,
+    rgb(255 255 255 / 95%),
+    rgb(255 255 255 / 30%) 24%,
+    transparent 68%
+  );
+  animation: bubble-cursor-float 1s ease-out both;
+  will-change: transform, opacity;
+}
+
+@keyframes bubble-cursor-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -35%, 0) scale(0.45);
+  }
+  18% {
+    opacity: 0.82;
+  }
+  72% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--bubble-drift)), calc(-35% - var(--bubble-rise)), 0)
+      scale(var(--bubble-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bubble-cursor-particle {
+    animation: none;
+  }
+  .animate-kenburns,
+  .animate-kenburns-alt {
+    animation: none !important;
+    transform: none !important;
+  }
+}
